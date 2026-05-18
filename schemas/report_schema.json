@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GuixinL9GeekCertificationReport",
+  "type": "object",
+  "required": ["report_id", "assessment_id", "candidate", "radar", "verification", "summary"],
+  "properties": {
+    "report_id": {"type": "string", "format": "uuid"},
+    "assessment_id": {"type": "string", "format": "uuid"},
+    "issued_at": {"type": "string", "format": "date-time"},
+    "candidate": {
+      "type": "object",
+      "required": ["candidate_id", "display_name", "target_role"],
+      "properties": {
+        "candidate_id": {"type": "string", "format": "uuid"},
+        "display_name": {"type": "string"},
+        "target_role": {"type": "string"},
+        "seniority_hint": {"type": "string", "enum": ["intern", "junior", "mid", "senior", "unknown"]}
+      }
+    },
+    "radar": {
+      "type": "object",
+      "required": ["dimensions"],
+      "properties": {
+        "dimensions": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": ["name", "score", "atoms"],
+            "properties": {
+              "name": {"type": "string"},
+              "score": {"type": "number", "minimum": 0, "maximum": 1},
+              "percentile": {"type": "number", "minimum": 0, "maximum": 100},
+              "atoms": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["atom_id", "score", "weight"],
+                  "properties": {
+                    "atom_id": {"type": "integer", "minimum": 1, "maximum": 1024},
+                    "score": {"type": "number", "minimum": 0, "maximum": 1},
+                    "weight": {"type": "number", "minimum": 0, "maximum": 1}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["verified_skills", "reranker_payload", "final_decision"],
+      "properties": {
+        "verified_skills": {"type": "array", "items": {"type": "string"}},
+        "reranker_payload": {"type": "string", "maxLength": 600},
+        "strengths": {"type": "array", "items": {"type": "string"}},
+        "risks": {"type": "array", "items": {"type": "string"}},
+        "final_decision": {"type": "string", "enum": ["certified", "borderline", "failed", "invalid"]}
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["anti_forgery_id", "payload_sha256", "signature_version"],
+      "properties": {
+        "anti_forgery_id": {"type": "string"},
+        "payload_sha256": {"type": "string"},
+        "signature_version": {"type": "string"},
+        "public_verify_url": {"type": "string", "format": "uri"}
+      }
+    }
+  }
+}

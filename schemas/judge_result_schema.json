@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OracleJudgeResult",
+  "type": "object",
+  "required": ["judge_version", "assessment_id", "capability_vector", "verified_skills", "reranker_payload", "final_decision"],
+  "properties": {
+    "judge_version": {"type": "string"},
+    "assessment_id": {"type": "string", "format": "uuid"},
+    "capability_vector": {
+      "type": "array",
+      "minItems": 1024,
+      "maxItems": 1024,
+      "items": {"type": "number", "minimum": 0, "maximum": 1}
+    },
+    "verified_skills": {"type": "array", "items": {"type": "string"}},
+    "reranker_payload": {"type": "string", "maxLength": 600},
+    "final_decision": {"type": "string", "enum": ["certified", "borderline", "failed", "invalid"]}
+  }
+}
